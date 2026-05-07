@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SneakerCoin — $SNKR | The Culture Token</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0a0a0a;
+  --white:#f5f0e8;
+  --orange:#FF5C00;
+  --orange-dim:#cc4900;
+  --gray:#1a1a1a;
+  --gray2:#2a2a2a;
+  --muted:#888;
+  --green:#00d084;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+
+/* Custom cursor */
+.cursor{position:fixed;width:12px;height:12px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--orange);border-radius:50%;pointer-events:none;z-index:9998;transition:all .08s;mix-blend-mode:difference}
+
+/* Noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.4}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(20px);background:rgba(10,10,10,0.8)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--white)}
+.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.05em;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--orange);color:var(--black);padding:.5rem 1.5rem;border-radius:2px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.05em;transition:all .2s}
+.nav-cta:hover{background:var(--white);color:var(--black)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%, rgba(255,92,0,0.12) 0%, transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,92,0,0.12);border:1px solid rgba(255,92,0,0.3);padding:.4rem 1rem;border-radius:2px;font-family:'Space Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:.1em;margin-bottom:2rem}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,10vw,140px);line-height:.92;letter-spacing:2px;margin-bottom:1.5rem}
+h1 .accent{color:var(--orange);display:block}
+.hero-desc{font-size:18px;color:var(--muted);line-height:1.7;margin-bottom:2.5rem;max-width:480px;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--orange);color:var(--black);padding:.85rem 2rem;border-radius:2px;font-weight:600;text-decoration:none;font-size:14px;letter-spacing:.05em;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--white);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--white);padding:.85rem 2rem;border-radius:2px;font-weight:500;text-decoration:none;font-size:14px;letter-spacing:.05em;border:1px solid rgba(255,255,255,0.2);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{border-color:var(--white);transform:translateY(-2px)}
+.hero-contract{margin-top:2.5rem;display:flex;align-items:center;gap:12px;padding:1rem 1.5rem;background:var(--gray);border-radius:4px;border:1px solid rgba(255,255,255,0.06)}
+.hero-contract span{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);word-break:break-all}
+.hero-contract strong{font-size:11px;color:var(--orange);white-space:nowrap}
+.copy-btn{background:var(--orange);color:var(--black);border:none;padding:.3rem .8rem;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+.copy-btn:hover{background:var(--white)}
+
+/* TICKER */
+.ticker{background:var(--orange);padding:.6rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 20s linear infinite}
+.ticker-item{padding:0 3rem;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:var(--black)}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{padding:6rem 3rem;background:var(--gray)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06)}
+.stat-item{background:var(--gray);padding:2.5rem;text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--orange);line-height:1;margin-bottom:.5rem}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* ABOUT */
+.about{padding:8rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;max-width:1200px;margin:0 auto}
+.about-tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem}
+.about h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,80px);line-height:1;margin-bottom:2rem}
+.about p{color:var(--muted);line-height:1.8;font-size:16px;margin-bottom:1.5rem;font-weight:300}
+.about-visual{position:relative}
+.about-card{background:var(--gray);border:1px solid rgba(255,255,255,0.08);border-radius:4px;padding:2rem;margin-bottom:1rem}
+.about-card-label{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.about-card-val{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--white)}
+.about-card-val span{color:var(--green);font-size:16px;font-family:'DM Sans',sans-serif;margin-left:8px}
+
+/* TOKENOMICS */
+.tokenomics{padding:8rem 3rem;background:var(--gray)}
+.section-header{text-align:center;margin-bottom:5rem}
+.section-tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+.section-header h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,80px)}
+.toko-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+.toko-card{background:var(--black);border:1px solid rgba(255,255,255,0.06);border-radius:4px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.toko-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.toko-card:hover::before{transform:scaleX(1)}
+.toko-card:hover{border-color:rgba(255,92,0,0.3);transform:translateY(-4px)}
+.toko-icon{font-size:28px;margin-bottom:1rem}
+.toko-pct{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--orange);line-height:1;margin-bottom:.5rem}
+.toko-name{font-size:14px;font-weight:600;margin-bottom:.5rem}
+.toko-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* TRUST */
+.trust{padding:8rem 3rem;max-width:1200px;margin:0 auto}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:4rem}
+.trust-card{background:var(--gray);border:1px solid rgba(255,255,255,0.06);border-radius:4px;padding:2rem;display:flex;gap:1.5rem;align-items:flex-start}
+.trust-icon{width:44px;height:44px;background:rgba(255,92,0,0.12);border:1px solid rgba(255,92,0,0.3);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.trust-body h3{font-size:15px;font-weight:600;margin-bottom:.4rem}
+.trust-body p{font-size:13px;color:var(--muted);line-height:1.6}
+.trust-body a{color:var(--orange);text-decoration:none;font-size:12px;font-family:'Space Mono',monospace}
+
+/* HOW TO BUY */
+.howtobuy{padding:8rem 3rem;background:var(--gray)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:1200px;margin:4rem auto 0}
+.step{background:var(--black);border:1px solid rgba(255,255,255,0.06);border-radius:4px;padding:2rem;position:relative}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(255,92,0,0.15);position:absolute;top:.5rem;right:1rem;line-height:1}
+.step h3{font-size:15px;font-weight:600;margin-bottom:.75rem;position:relative}
+.step p{font-size:13px;color:var(--muted);line-height:1.6;position:relative}
+.step-link{display:inline-block;margin-top:1rem;color:var(--orange);font-size:12px;font-family:'Space Mono',monospace;text-decoration:none}
+.step-link:hover{text-decoration:underline}
+
+/* SOCIALS */
+.socials{padding:8rem 3rem;text-align:center}
+.socials h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,80px);margin-bottom:1rem}
+.socials p{color:var(--muted);font-size:18px;margin-bottom:3rem;font-weight:300}
+.social-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.social-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gray);border:1px solid rgba(255,255,255,0.08);border-radius:4px;padding:1rem 2rem;text-decoration:none;color:var(--white);font-size:14px;font-weight:500;transition:all .3s}
+.social-btn:hover{background:var(--orange);color:var(--black);border-color:var(--orange);transform:translateY(-3px)}
+.social-btn svg{width:20px;height:20px}
+
+/* FOOTER */
+footer{background:var(--gray);border-top:1px solid rgba(255,255,255,0.06);padding:3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer .logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px}
+footer .logo span{color:var(--orange)}
+footer p{font-size:12px;color:var(--muted);max-width:400px;line-height:1.6}
+footer .contract{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(0.16,1,0.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{padding:7rem 1.5rem 3rem}
+  .about{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem}
+  .stats{padding:3rem 1.5rem}
+  .tokenomics,.trust,.howtobuy,.socials{padding:4rem 1.5rem}
+  footer{padding:2rem 1.5rem;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-logo">SNKR<span>COIN</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tokenomics">Tokenomics</a></li>
+    <li><a href="#trust">Trust</a></li>
+    <li><a href="#buy">How to Buy</a></li>
+  </ul>
+  <a href="https://pancakeswap.finance/swap?outputCurrency=0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank" class="nav-cta">Buy $SNKR</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🟢 Live on BNB Chain · PancakeSwap</div>
+    <h1>WE DON'T<br>JUST WEAR<br><span class="accent">THE CULTURE</span></h1>
+    <p class="hero-desc">SneakerCoin ($SNKR) is the first crypto token built for sneakerheads and street culture. Own a piece of the movement on BNB Chain.</p>
+    <div class="hero-btns">
+      <a href="https://pancakeswap.finance/swap?outputCurrency=0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank" class="btn-primary">
+        Buy $SNKR ↗
+      </a>
+      <a href="https://bscscan.com/token/0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank" class="btn-secondary">
+        View on BscScan
+      </a>
+    </div>
+    <div class="hero-contract">
+      <strong>CA:</strong>
+      <span id="contract-addr">0xB69770F7512E34AA16C02d9ec2ab81D63965D903</span>
+      <button class="copy-btn" onclick="copyCA()">COPY</button>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">$SNKR</span>
+    <span class="ticker-item">SNEAKERCOIN</span>
+    <span class="ticker-item">BNB CHAIN</span>
+    <span class="ticker-item">LP LOCKED</span>
+    <span class="ticker-item">CONTRACT VERIFIED</span>
+    <span class="ticker-item">PANCAKESWAP</span>
+    <span class="ticker-item">$SNKR</span>
+    <span class="ticker-item">SNEAKERCOIN</span>
+    <span class="ticker-item">BNB CHAIN</span>
+    <span class="ticker-item">LP LOCKED</span>
+    <span class="ticker-item">CONTRACT VERIFIED</span>
+    <span class="ticker-item">PANCAKESWAP</span>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="stats-grid fade-up">
+    <div class="stat-item">
+      <div class="stat-num">1M</div>
+      <div class="stat-label">Total Supply</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0%</div>
+      <div class="stat-label">Buy / Sell Tax</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">MAY<br>2027</div>
+      <div class="stat-label">LP Locked Until</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">✓</div>
+      <div class="stat-label">Contract Verified</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="fade-up">
+    <div class="about-tag">// About SneakerCoin</div>
+    <h2>BUILT FOR THE CULTURE</h2>
+    <p>SneakerCoin ($SNKR) bridges the worlds of sneaker culture and decentralized finance. We're not just another meme coin — we're a movement for those who understand that the drip goes both ways.</p>
+    <p>Built on BNB Chain with a verified contract, locked liquidity, and zero transaction tax. Trade freely, hold confidently.</p>
+    <a href="https://pancakeswap.finance/swap?outputCurrency=0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank" class="btn-primary">Get $SNKR Now ↗</a>
+  </div>
+  <div class="about-visual fade-up">
+    <div class="about-card">
+      <div class="about-card-label">Network</div>
+      <div class="about-card-val">BNB Chain <span>BSC</span></div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">DEX</div>
+      <div class="about-card-val">PancakeSwap <span>V2</span></div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">LP Status</div>
+      <div class="about-card-val">Locked <span style="color:var(--green)">✓ PinkSale</span></div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">Contract</div>
+      <div class="about-card-val">Verified <span style="color:var(--green)">✓ BscScan</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tokenomics" id="tokenomics">
+  <div class="section-header fade-up">
+    <div class="section-tag">// Tokenomics</div>
+    <h2>CLEAN & SIMPLE</h2>
+  </div>
+  <div class="toko-grid">
+    <div class="toko-card fade-up">
+      <div class="toko-icon">💧</div>
+      <div class="toko-pct">30%</div>
+      <div class="toko-name">Circulating Supply</div>
+      <div class="toko-desc">300,000 SNKR in active circulation — available for trading on PancakeSwap right now.</div>
+    </div>
+    <div class="toko-card fade-up">
+      <div class="toko-icon">🔒</div>
+      <div class="toko-pct">70%</div>
+      <div class="toko-name">Locked Liquidity</div>
+      <div class="toko-desc">999,991 SNKR locked on PinkSale until May 2027. Zero rug pull risk. Verifiable on-chain.</div>
+    </div>
+    <div class="toko-card fade-up">
+      <div class="toko-icon">⚡</div>
+      <div class="toko-pct">0%</div>
+      <div class="toko-name">Transaction Tax</div>
+      <div class="toko-desc">No buy tax. No sell tax. No hidden fees. What you buy is what you get. Pure and simple.</div>
+    </div>
+    <div class="toko-card fade-up">
+      <div class="toko-icon">🏆</div>
+      <div class="toko-pct">1M</div>
+      <div class="toko-name">Total Supply</div>
+      <div class="toko-desc">Fixed supply of 1,000,000 SNKR. No minting. No inflation. Scarcity by design.</div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="section-header fade-up">
+    <div class="section-tag">// Why Trust Us</div>
+    <h2>BUILT DIFFERENT</h2>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card fade-up">
+      <div class="trust-icon">✅</div>
+      <div class="trust-body">
+        <h3>Contract Verified</h3>
+        <p>Source code fully verified and published on BscScan. Built on OpenZeppelin v5.1.0 standard.</p>
+        <a href="https://bscscan.com/token/0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank">View on BscScan →</a>
+      </div>
+    </div>
+    <div class="trust-card fade-up">
+      <div class="trust-icon">🔒</div>
+      <div class="trust-body">
+        <h3>Liquidity Locked</h3>
+        <p>999,991 SNKR locked on PinkSale until May 7, 2027. Cannot be withdrawn before the date.</p>
+        <a href="https://www.pinksale.finance/locks" target="_blank">Verify Lock →</a>
+      </div>
+    </div>
+    <div class="trust-card fade-up">
+      <div class="trust-icon">🛡️</div>
+      <div class="trust-body">
+        <h3>No Hidden Tax</h3>
+        <p>Zero buy tax, zero sell tax. No team wallets draining your investment. Fully transparent.</p>
+        <a href="https://bscscan.com/token/0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank">Read Contract →</a>
+      </div>
+    </div>
+    <div class="trust-card fade-up">
+      <div class="trust-icon">👟</div>
+      <div class="trust-body">
+        <h3>Real Community</h3>
+        <p>Founded by Yash Bulchandani. Active Telegram community. Daily updates. Real people, real vision.</p>
+        <a href="https://t.me/sneakercoin_official" target="_blank">Join Telegram →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="howtobuy" id="buy">
+  <div class="section-header fade-up">
+    <div class="section-tag">// How to Buy</div>
+    <h2>GET $SNKR IN 4 STEPS</h2>
+  </div>
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <h3>Get MetaMask</h3>
+      <p>Download MetaMask wallet and set up BNB Smart Chain network.</p>
+      <a href="https://metamask.io" target="_blank" class="step-link">metamask.io →</a>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">02</div>
+      <h3>Buy BNB</h3>
+      <p>Purchase BNB from any exchange (Binance, CoinDCX, WazirX) and send to your wallet.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">03</div>
+      <h3>Go to PancakeSwap</h3>
+      <p>Visit PancakeSwap and connect your MetaMask wallet.</p>
+      <a href="https://pancakeswap.finance" target="_blank" class="step-link">pancakeswap.finance →</a>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">04</div>
+      <h3>Swap BNB for $SNKR</h3>
+      <p>Paste the contract address and swap BNB for SNKR. Set slippage to 1-2%.</p>
+      <a href="https://pancakeswap.finance/swap?outputCurrency=0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank" class="step-link">Buy now →</a>
+    </div>
+  </div>
+</section>
+
+<section class="socials">
+  <h2 class="fade-up">JOIN THE MOVEMENT</h2>
+  <p class="fade-up">Follow us across platforms for the latest updates, airdrops and community events.</p>
+  <div class="social-links fade-up">
+    <a href="https://t.me/sneakercoin_official" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.022 9.531c-.149.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L6.39 14.68l-2.953-.924c-.642-.2-.654-.642.136-.953l11.532-4.448c.535-.194 1.003.13.457.893z"/></svg>
+      Telegram
+    </a>
+    <a href="https://bscscan.com/token/0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      BscScan
+    </a>
+    <a href="https://pancakeswap.finance/swap?outputCurrency=0xB69770F7512E34AA16C02d9ec2ab81D63965D903" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      PancakeSwap
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">SNKR<span>COIN</span></div>
+  <p>SneakerCoin ($SNKR) is a community token on BNB Chain. Always do your own research. Crypto investments carry risk.</p>
+  <div class="contract">CA: 0xB69770F7512E34AA16C02d9ec2ab81D63965D903</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 6 + 'px';
+  cursor.style.top = e.clientY - 6 + 'px';
+  ring.style.left = e.clientX - 18 + 'px';
+  ring.style.top = e.clientY - 18 + 'px';
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2.5)');
+  el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+});
+
+function copyCA() {
+  navigator.clipboard.writeText('0xB69770F7512E34AA16C02d9ec2ab81D63965D903');
+  const btn = document.querySelector('.copy-btn');
+  btn.textContent = 'COPIED!';
+  btn.style.background = 'var(--green)';
+  setTimeout(() => { btn.textContent = 'COPY'; btn.style.background = ''; }, 2000);
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
